@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learning javaScript(Quiz)</title>
+</head>
+
+<body>
+  <script type="text/javascript">
+    
+    let retakeQuiz;
+    do {
+      alert("Welcome to my Quiz!");
+
+      const quizQuestions = [
+        {
+          question: `Which of this keywords is not used to declare a variable in javascript?
+            (a)let
+            (b)null
+            (c)var
+            (d)const
+            `,
+          answer: "b",
+          explanation: "Null is not a variable but a data type"
+        },
+        {
+          question: `What is the output of this?   
+        
+            console.log(typeof 'Hello');`,
+          answer: "string",
+          explanation: "typeof is used to know the data type in javascript"
+        },
+        {
+          question: `What will this print?
+
+            let age = 18;
+            if (age >= 18){
+              console.log("Adult");
+            } else{
+                console.log("Minor");
+            }`,
+          answer: "Adult",
+          explanation: "the codition given was if age is >= 18 print adult else print minor "
+        },
+        {
+          question: `What will be the result of this?
+        
+           console.log(!false)`,
+          answer: "true",
+          explanation: "!false simple mean not fasle which is true"
+        },
+        {
+          question: "Is javaScript the same as java?",
+          answer: "No",
+          explanation: "they are completely different programming language"
+        },
+        {
+          question: "How many data types do we have in javaScript?",
+          answer: "8",
+          explanation: "they are; string, number, symbol, object, undefined, bigint, null and boolean"
+        },
+        {
+          question: `What will this code print?
+        
+           console.log(5 + "5")`,
+          answer: "55",
+          explanation: "it is called string concantenation, it takes both values as stings and join then"
+        }
+      ];
+
+
+
+      let score = 0;
+
+      for (let i = 0; i < quizQuestions.length; i++) {
+        let userAnswer = prompt(quizQuestions[i].question);
+        if (userAnswer.toLowerCase() === quizQuestions[i].answer.toLowerCase()) {
+          score++;
+          console.log(`Excellent. you answered ${quizQuestions[i].answer}`);
+        } else {
+          console.log(`Incorrect. you answered ${userAnswer}`);
+          console.log(`The correct answer is ${quizQuestions[i].answer}, ${quizQuestions[i].explanation}.`);
+        }
+      }
+
+      alert(`Quiz Completed. Your score: ${score}/${quizQuestions.length}`);
+      console.log("Quiz Completed.");
+      console.log(`You scored: ${score}/${quizQuestions.length}`);
+
+      retakeQuiz = prompt(`Do you want to retake this Quiz? 
+        (Yes/No)
+        `).toLowerCase();
+
+    } while (retakeQuiz === "yes");
+
+    alert("Thanks for playing, see you on my next Task");
+  </script>
+</body>
+
+</html>
